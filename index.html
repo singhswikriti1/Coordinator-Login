@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IEEE IGDTUW | Coordinators Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <nav>
+        <div class="logo"><i class="fa-solid fa-network-wired"></i> IEEE IGDTUW</div>
+        <ul class="nav-links">
+            <li><a href="#hierarchy">Hierarchy</a></li>
+            <li><a href="#coordinators">Coordinators</a></li>
+            <li><a href="#matchmaker">Matchmaker</a></li>
+            <li><a href="#roadmap">AI Architect</a></li>
+            <li><a href="#library" class="btn-lib">E-Library</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>The Engine of <span class="highlight">IEEE IGDTUW</span></h1>
+            <p>Guided by the vision of Faculty-Incharge <strong>Prof. Jasdeep Kaur Dhanoa</strong>, our student coordinators are the driving force behind our day-to-day operations, innovation, and execution.</p>
+        </div>
+    </header>
+<section id="radar" class="section no-print">
+    <h2><i class="fa-solid fa-satellite-dish"></i> Live Event Radar</h2>
+    <p class="subtitle">Next Major Event: <strong>WIEgnite Hackathon 3.0</strong></p>
+    <div class="radar-box">
+        <div class="countdown" id="countdown-timer">
+            <div class="time-box"><span id="days">00</span><small>Days</small></div>
+            <div class="time-box"><span id="hours">00</span><small>Hours</small></div>
+            <div class="time-box"><span id="mins">00</span><small>Mins</small></div>
+            <div class="time-box"><span id="secs">00</span><small>Secs</small></div>
+        </div>
+        <button class="btn btn-outline" onclick="alert('Redirecting to Registration...')">Register Now</button>
+    </div>
+</section>
+    <section id="hierarchy" class="section">
+        <h2><i class="fa-solid fa-sitemap"></i> Organizational Hierarchy</h2>
+        <div class="tree-container">
+            <div class="tree">
+                <ul>
+                    <li>
+                        <div class="node faculty">
+                            <img src="973572118 (1).jpg" alt="Faculty">
+                            <strong>Prof. Jasdeep Kaur Dhanoa</strong>
+                            <span>Faculty-Incharge</span>
+                        </div>
+                        <ul>
+                            <li>
+                                <div class="node core">
+                                    <img src="wie(no background).png" alt="Core">
+                                    <strong>Core Board</strong>
+                                    <span>Tech & Mgmt</span>
+                                </div>
+                                <ul>
+                                    <li><div class="node coord">Cores & Leads</div></li>
+                                    <li><div class="node coord">Coordinators</div></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="coordinators" class="section">
+        <h2><i class="fa-solid fa-users"></i> Active Duty Coordinators</h2>
+        <p>Coordinator photos are not displayed as we do not have consent to publicly publish personal images; our members are private individuals and their privacy is respected.</p>
+        <br>
+        <div class="grid-container" id="coordinator-grid">
+            </div>
+    </section>
+<section id="bounties" class="section no-print">
+    <h2><i class="fa-solid fa-scroll"></i> Resource Bounty Board</h2>
+    <p class="subtitle">Claim a task posted by a Coordinator to earn branch recognition.</p>
+    <div class="grid-container" id="bounty-grid"></div>
+</section>
+
+<section id="idea-drop" class="section no-print">
+    <h2><i class="fa-solid fa-user-secret"></i> Anonymous Idea Drop</h2>
+    <p class="subtitle">Have a brilliant idea? Drop it here. Cores will review it.</p>
+    <div class="form-box">
+        <textarea id="anon-idea" rows="4" placeholder="Type your project idea or feedback here..."></textarea>
+        <button class="btn" onclick="submitIdea()">Drop Idea <i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+</section>
+    <div id="booking-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h3>Book 15-Min Guidance Session</h3>
+            <p>Schedule a quick mentorship sync with your Core.</p>
+            <input type="date" id="book-date">
+            <input type="time" id="book-time">
+            <button class="btn" onclick="confirmBooking()">Confirm Slot</button>
+        </div>
+    </div>
+
+    <section id="matchmaker" class="section">
+        <h2><i class="fa-solid fa-fire"></i> SIG Matchmaker</h2>
+        <p class="subtitle">Swipe right to add to your watchlist, left to pass.</p>
+        <div class="swipe-container">
+            <div id="card-stack" class="card-stack">
+                </div>
+            <div class="swipe-controls">
+                <button class="btn-pass" onclick="handleSwipe('left')"><i class="fa-solid fa-xmark"></i> Pass</button>
+                <button class="btn-like" onclick="handleSwipe('right')"><i class="fa-solid fa-heart"></i> Interested</button>
+            </div>
+        </div>
+        <div id="watchlist-notification" class="hidden">Added to Watchlist & Notified Coordinator!</div>
+    </section>
+
+    <section id="roadmap" class="section">
+        <h2><i class="fa-solid fa-robot"></i> AI Roadmap Architect</h2>
+        <p class="subtitle">Tell us your goal, and AI will map it out for you.</p>
+        <div class="ai-box">
+            <input type="text" id="ai-input" placeholder="e.g., I want to become a DevOps Engineer in 2 years...">
+            <button class="btn" onclick="generateRoadmap()">Generate Roadmap <i class="fa-solid fa-wand-magic-sparkles"></i></button>
+        </div>
+        <div id="roadmap-output" class="roadmap-timeline hidden"></div>
+    </section>
+
+    <section id="library" class="section">
+        <div class="library-banner">
+            <h2><i class="fa-solid fa-book-open-reader"></i> IEEE E-Library Resources</h2>
+            <p>Access exclusive IEEE papers, technical journals, and study materials.</p><br>
+            <a href="https://igdtuw.refread.com/#/home"
+   class="btn btn-large"
+   target="_blank"
+   rel="noopener noreferrer">
+   Access Portal
+</a>
+        </div>
+    </section>
+<div id="bounty-modal" class="modal">
+    <div class="modal-content" style="text-align: left;">
+        <span class="close-bounty-btn close-btn">&times;</span>
+        <h3 id="modal-bounty-title" style="color: var(--light-purple); margin-bottom: 10px;">Task Title</h3>
+        <p id="modal-bounty-desc" style="font-size: 0.9rem; color: #ccc; margin-bottom: 15px;">Task description</p>
+        
+        <hr style="border-color: var(--glass-border); margin: 15px 0;">
+        
+        <p style="margin-bottom: 10px;"><i class="fa-solid fa-stopwatch" style="color: var(--primary-pink);"></i> <strong>Strict Deadline:</strong> <span id="modal-bounty-deadline" class="highlight"></span></p>
+        <p style="margin-bottom: 20px;"><i class="fa-solid fa-user-tie" style="color: var(--primary-pink);"></i> <strong>Report To:</strong> Coordinator <span id="modal-bounty-coord"></span></p>
+        
+        <input type="text" id="claimer-name" placeholder="Enter your full name..." style="width: 100%; padding: 10px; margin-bottom: 10px; border-radius: 10px; border: 1px solid var(--light-purple); background: var(--glass-bg); color: white;">
+        
+        <textarea id="claimer-plan" rows="2" placeholder="Briefly state your approach... (Optional)" style="width: 100%; padding: 10px; margin-bottom: 15px; border-radius: 10px; border: 1px solid var(--light-purple); background: var(--glass-bg); color: white; resize: none;"></textarea>
+        
+        <button class="btn" id="confirm-claim-btn" style="width: 100%;">Accept & Start Mission <i class="fa-solid fa-rocket"></i></button>
+    </div>
+</div>
+    <footer>
+        <p>&copy; 2026 IEEE IGDTUW. Developed for the student coordinators.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
